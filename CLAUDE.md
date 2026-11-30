@@ -123,23 +123,23 @@ See `tests/bench/README.md` for full documentation.
 gitignored so it cannot creep back. The whole tree sits under `~/Data`:
 
 ```
-~/Data/experiments/biofmi/run.sh                driver: ./run.sh <spec>
-~/Data/experiments/biofmi/specs/                xbench specs + hooks
-~/Data/experiments/biofmi/occurrence_oracle.py  ground truth, straight from the MSA
-~/Data/experiments/biofmi/compare_locate_oracle.py
-~/Data/experiments/biofmi/partition_gate.sh     prepare stage of every VCF-panel spec (TODO §4b)
-~/Data/experiments/biofmi/notebooks/            written-up evaluations
+~/Experiments/biofmi/run.sh                driver: ./run.sh <spec>
+~/Experiments/biofmi/specs/                xbench specs + hooks
+~/Experiments/biofmi/occurrence_oracle.py  ground truth, straight from the MSA
+~/Experiments/biofmi/compare_locate_oracle.py
+~/Experiments/biofmi/partition_gate.sh     prepare stage of every VCF-panel spec (TODO §4b)
+~/Experiments/biofmi/notebooks/            written-up evaluations
     covid294_evaluation.ipynb                   CARTESIAN sweep
     covid294_linear_evaluation.ipynb            LINEAR, source-aware vs withheld
-~/Data/experiments/biofmi/results/covid294/     the reference bundle
-~/Data/experiments/biofmi/runs/                 run directories
-~/Data/experiments/biofmi/dgx/                  DGX tier: bundle, setup, prepare, run, collect
+~/Experiments/biofmi/results/covid294/     the reference bundle
+~/Experiments/biofmi/runs/                 run directories
+~/Experiments/biofmi/dgx/                  DGX tier: bundle, setup, prepare, run, collect
 ~/Data/covid/                                   inputs
 ```
 
 `run.sh` still needs this checkout, because a spec resolves its binaries from
 repo-relative paths (`resolve.prefer: build/tools`); it defaults to
-`~/Documents/uni_projects/biofmi` and takes `BIOFMI_REPO` as an override.
+`~/Projects/biofmi/biofmi` and takes `BIOFMI_REPO` as an override.
 `XBENCH_RUNS` moves the run directories.
 
 **Harness pitfalls (diagnosed 2026-10-02, `specs/REPETITIONS.md`).** Any harness
@@ -315,7 +315,7 @@ correction, was removed on 2026-09-02 — the evaluation belongs to the paper, n
 repo's documentation. Recover it from git history if the wording is needed.)
 
 Semantics are specified in `docs/locate_spec.md` § Search modes; the measured write-up is
-`~/Data/experiments/biofmi/notebooks/covid294_linear_evaluation.ipynb`.
+`~/Experiments/biofmi/notebooks/covid294_linear_evaluation.ipynb`.
 
 **Where measurement lives now (2026-09-02).** `docs/` documents the tool, not the
 research. The evaluation — datasets, protocol, the `l` sweep, the LINEAR/CARTESIAN
@@ -362,7 +362,7 @@ of a set it is on, so `walk_tail()` spells the tail across symbol boundaries, br
 every alternative of a set in the way (empty ones included) and folding `changes` and the
 path set as a stitch does. The earlier attempt inferred the continuation from
 `changes.back()` — the `last_change` conflation again — and could not cross a boundary.
-Measured by `~/Data/experiments/biofmi/specs/tail_cost.yaml` (run
+Measured by `~/Experiments/biofmi/specs/tail_cost.yaml` (run
 `tail_cost/2026-09-12_21-57-45`, `tb_p100_norm`, `l=9`, LINEAR, median per pattern): searched
 2.15 s at `r=1`, 131 ms at `r=3`, 0.86 ms at `r=7`, 0.16 ms at `r=9`; verified 65–101 µs at every
 `r`, never slower, identical answers in all 20 cell pairs. At `l=3` it still wins (8.4x at `r=1`). **Verify is

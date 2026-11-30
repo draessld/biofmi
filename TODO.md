@@ -3,7 +3,7 @@
 Resolved issues are not kept here. B4, the decoy-regex bug and the chunk stitch are
 written up in `CLAUDE.md` and `docs/locate_spec.md`. The measurements of 2026-09-12 —
 the normalised TB panel, the TB baselines, `tb_scaling`, `kp_cost`, `efg_gap`, break-even —
-are in `~/Data/experiments/biofmi/README.md`, its notebooks and the draft in `tex/`.
+are in `~/Experiments/biofmi/README.md`, its notebooks and the draft in `tex/`.
 
 **Section numbers are stable on purpose.** Specs, scripts, notebooks, `CLAUDE.md` and the
 draft cite them (§1, §2, §3, §4/4b, §6a, §6f), so finished sections are deleted rather than
@@ -67,7 +67,7 @@ targeted patterns. **Worked around at the data level**: `normalise_vcf.py` plus
 2026-09-12 (its `CLAUDE.md`, VCF → EDS).
 
 - **Submodule advanced (2026-10-01).** The fix had never been committed — it sat in the
-  standalone `~/Documents/uni_projects/edsparser` working tree beside an unrelated, also
+  standalone `~/Projects/biofmi/edsparser` working tree beside an unrelated, also
   uncommitted 2026-09-02 API cleanup. Its hunks alone are edsparser `d2cef03`, with the
   C++20/`-UNDEBUG` change on top as `7c5482a`; merged with the regular-symbol merge and
   `--split-groups` as `integration`, now pushed (`origin/main`, edsparser `b799f70`). The
@@ -105,7 +105,7 @@ targeted patterns. **Worked around at the data level**: `normalise_vcf.py` plus
   200 standard patterns (`genpatterns --seed 7 -l 120`) gives the same sorted output under
   56f2eb1 and `integration2` (covid294 l=5, 11; tb_p100_norm l=11; LINEAR and CARTESIAN).
   **No published LINEAR or CARTESIAN number needs rerunning for these fixes.**
-- **Gated (2026-10-01).** `~/Data/experiments/biofmi/partition_gate.sh` runs the audit as
+- **Gated (2026-10-01).** `~/Experiments/biofmi/partition_gate.sh` runs the audit as
   the `prepare` stage of `kp_cost_tb`, `tb_scaling`, `chunk_cost_tb`, `tail_cost`,
   `panel_growth` and their generated `_big` twins; every later stage `needs` it, so a
   breaching dataset measures nothing. Audited once per dataset per run, cached in
@@ -215,7 +215,7 @@ on both panels, smaller than the r-index on the larger one only.
 - ~~**No repetitions** behind `tab:sizes` or the TB comparison paragraph~~ — **resolved
   2026-10-02**: `baselines_covid294_reps/2026-10-02_00-02-40` and
   `baselines_tb_reps/2026-10-02_00-04-01` (10 reps; r-index TB builds 3), medians with the
-  2nd–9th order-statistic interval (`~/Data/experiments/biofmi/reps_summary.py`). Query is now
+  2nd–9th order-statistic interval (`~/Experiments/biofmi/reps_summary.py`). Query is now
   the marginal per-pattern cost (N vs 2N tiled sets, load excluded), so `tab:sizes`' query
   column changed meaning: 2.8 / 103 / 5.4 ms per 200 patterns (this work / EDS-BWT / r-index),
   construction 0.091 / 0.111 / 2.61 s; 29x vs the r-index's SE-SAIS build, 7.4x vs its
@@ -333,7 +333,7 @@ anything more from it.
 
 Every experiment is runnable on the DGX, with bigger TB (all 1141 complete assemblies),
 covid (Nextclade-aligned GenBank panels to ~56,000 genomes) and synthetic data (genome count,
-reference length, density). Pipeline and decisions: `~/Data/experiments/biofmi/dgx/README.md`.
+reference length, density). Pipeline and decisions: `~/Experiments/biofmi/dgx/README.md`.
 Smoke-tested on the laptop end to end; the base tier rebuilds byte-identically.
 
 - **Push both repos' `integration2` branches.** `integration` is pushed (`origin/main`:
@@ -353,7 +353,7 @@ Smoke-tested on the laptop end to end; the base tier rebuilds byte-identically.
   (320 G ceiling, 64 G machine floor, kernel `MemoryMax` scopes verified on the DGX).
 - **Not yet exercised anywhere**: `10_setup.sh`, the `tb*` sections at 1141, `31_scripts.sh
   efg_gap`/`breakeven`, and every `*_big` spec at full size.
-- `~/Data/experiments/biofmi` is still not under version control; the DGX scripts exist
+- `~/Experiments/biofmi` is still not under version control; the DGX scripts exist
   there and in bundles only.
 
 ## 8. Order
@@ -405,7 +405,7 @@ sampled per-genome prefix sums (`build_genome_map(b)`, default `b = 32`), `biofm
   `eds-biofmi-build`/`-locate`/`-extract`, the old `biofmi-*` names are symlinks (build tree and
   install), and all three take `--version` (`COMMIT`, `COMMIT_DATE`, `DIRTY`, this repo's tree).
   Left outside this repository:
-  - **xbench specs** under `~/Data/experiments/biofmi/specs` still name `biofmi-*`, which works
+  - **xbench specs** under `~/Experiments/biofmi/specs` still name `biofmi-*`, which works
     through the symlinks. New specs can use the new names and gate BioFMI's own binaries with
     `provenance.require_fields`; the comments in `kp_cost.yaml`, `kp_cost_tb.yaml` and
     `tail_cost.yaml` that biofmi-locate has no `--version` are now out of date. Leave finished
