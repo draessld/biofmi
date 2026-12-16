@@ -160,11 +160,11 @@ jobs:
         if: always()
         with:
           name: edsparser-test-results
-          path: edsparser-test-results.xml
+          path: edsparser-build/edsparser-test-results.xml
 
       - name: Publish test results to PR
         uses: EnricoMi/publish-unit-test-result-action@v2
         if: always()
         with:
-          files: edsparser-test-results.xml
+          files: edsparser-build/edsparser-test-results.xml
           check_name: EDSParser Tests
