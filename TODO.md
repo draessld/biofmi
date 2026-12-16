@@ -105,7 +105,7 @@ targeted patterns. **Worked around at the data level**: `normalise_vcf.py` plus
   200 standard patterns (`genpatterns --seed 7 -l 120`) gives the same sorted output under
   56f2eb1 and `integration2` (covid294 l=5, 11; tb_p100_norm l=11; LINEAR and CARTESIAN).
   **No published LINEAR or CARTESIAN number needs rerunning for these fixes.**
-- **Gated (2026-10-01).** `~/Experiments/biofmi/partition_gate.sh` runs the audit as
+- **Gated (2026-10-01).** `~/Experiments/biofmi/scripts/partition_gate.sh` runs the audit as
   the `prepare` stage of `kp_cost_tb`, `tb_scaling`, `chunk_cost_tb`, `tail_cost`,
   `panel_growth` and their generated `_big` twins; every later stage `needs` it, so a
   breaching dataset measures nothing. Audited once per dataset per run, cached in
@@ -215,7 +215,7 @@ on both panels, smaller than the r-index on the larger one only.
 - ~~**No repetitions** behind `tab:sizes` or the TB comparison paragraph~~ — **resolved
   2026-10-02**: `baselines_covid294_reps/2026-10-02_00-02-40` and
   `baselines_tb_reps/2026-10-02_00-04-01` (10 reps; r-index TB builds 3), medians with the
-  2nd–9th order-statistic interval (`~/Experiments/biofmi/reps_summary.py`). Query is now
+  2nd–9th order-statistic interval (`~/Experiments/biofmi/scripts/reps_summary.py`). Query is now
   the marginal per-pattern cost (N vs 2N tiled sets, load excluded), so `tab:sizes`' query
   column changed meaning: 2.8 / 103 / 5.4 ms per 200 patterns (this work / EDS-BWT / r-index),
   construction 0.091 / 0.111 / 2.61 s; 29x vs the r-index's SE-SAIS build, 7.4x vs its

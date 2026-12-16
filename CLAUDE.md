@@ -125,9 +125,9 @@ gitignored so it cannot creep back. The whole tree sits under `~/Data`:
 ```
 ~/Experiments/biofmi/run.sh                driver: ./run.sh <spec>
 ~/Experiments/biofmi/specs/                xbench specs + hooks
-~/Experiments/biofmi/occurrence_oracle.py  ground truth, straight from the MSA
-~/Experiments/biofmi/compare_locate_oracle.py
-~/Experiments/biofmi/partition_gate.sh     prepare stage of every VCF-panel spec (TODO §4b)
+~/Experiments/biofmi/scripts/occurrence_oracle.py  ground truth, straight from the MSA
+~/Experiments/biofmi/scripts/compare_locate_oracle.py
+~/Experiments/biofmi/scripts/partition_gate.sh     prepare stage of every VCF-panel spec (TODO §4b)
 ~/Experiments/biofmi/notebooks/            written-up evaluations
     covid294_evaluation.ipynb                   CARTESIAN sweep
     covid294_linear_evaluation.ipynb            LINEAR, source-aware vs withheld
