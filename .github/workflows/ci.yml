@@ -54,7 +54,7 @@ jobs:
           git -C sdsl-lite remote add origin https://github.com/simongog/sdsl-lite.git
           git -C sdsl-lite fetch -q --depth 1 origin c32874cb2d8524119f25f3b501526fe692df29f4
           git -C sdsl-lite checkout -q FETCH_HEAD
-          cmake sdsl-lite -B sdsl-build \
+          cmake sdsl-lite -B sdsl-build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX=$HOME/.local
           cmake --build sdsl-build -j$(nproc)
@@ -132,7 +132,7 @@ jobs:
           git -C sdsl-lite remote add origin https://github.com/simongog/sdsl-lite.git
           git -C sdsl-lite fetch -q --depth 1 origin c32874cb2d8524119f25f3b501526fe692df29f4
           git -C sdsl-lite checkout -q FETCH_HEAD
-          cmake sdsl-lite -B sdsl-build \
+          cmake sdsl-lite -B sdsl-build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX=$HOME/.local
           cmake --build sdsl-build -j$(nproc)
