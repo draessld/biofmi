@@ -17,7 +17,7 @@ jobs:
   # ── BioFMI ────────────────────────────────────────────────────────────────
   biofmi:
     name: BioFMI — Build & Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # gcc 13 + cmake 3.28: sdsl-lite c32874c does not build with the gcc 15 of ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +94,7 @@ jobs:
   # ── EDSParser ─────────────────────────────────────────────────────────────
   edsparser:
     name: EDSParser — Build & Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # gcc 13 + cmake 3.28: sdsl-lite c32874c does not build with the gcc 15 of ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v4
